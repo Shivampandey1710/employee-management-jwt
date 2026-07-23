@@ -1,0 +1,30 @@
+# =====================================================
+# Render Blueprint — render.yaml
+# =====================================================
+# Deploy this as a Docker Web Service on Render.
+# Render reads this file to auto-configure the service.
+
+services:
+  - type: web
+    name: employee-management-jwt
+    runtime: docker
+    repo: https://github.com/Shivampandey1710/employee-management-jwt
+    branch: main
+    dockerfilePath: ./Dockerfile
+    plan: free
+    healthCheckPath: /actuator/health
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: DB_USERNAME
+        sync: false
+      - key: DB_PASSWORD
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: JWT_EXPIRATION
+        value: 86400000
+      - key: MAIL_ENABLED
+        value: "false"
+      - key: SPRING_PROFILES_ACTIVE
+        value: prod

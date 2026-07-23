@@ -17,9 +17,11 @@ import java.util.Map;
 public class ApiResponse<T> {
 
     private boolean success;
+    private int statusCode;
     private String message;
     private T data;
     private Map<String, String> errors;
+    private String path;
 
     @Builder.Default
     private LocalDateTime timestamp = LocalDateTime.now();
@@ -27,6 +29,17 @@ public class ApiResponse<T> {
     public static <T> ApiResponse<T> success(String message, T data) {
         return ApiResponse.<T>builder()
                 .success(true)
+                .statusCode(200)
+                .message(message)
+                .data(data)
+                .timestamp(LocalDateTime.now())
+                .build();
+    }
+
+    public static <T> ApiResponse<T> created(String message, T data) {
+        return ApiResponse.<T>builder()
+                .success(true)
+                .statusCode(201)
                 .message(message)
                 .data(data)
                 .timestamp(LocalDateTime.now())
@@ -41,9 +54,19 @@ public class ApiResponse<T> {
                 .build();
     }
 
+    public static <T> ApiResponse<T> error(int statusCode, String message) {
+        return ApiResponse.<T>builder()
+                .success(false)
+                .statusCode(statusCode)
+                .message(message)
+                .timestamp(LocalDateTime.now())
+                .build();
+    }
+
     public static <T> ApiResponse<T> error(String message, Map<String, String> errors) {
         return ApiResponse.<T>builder()
                 .success(false)
+                .statusCode(400)
                 .message(message)
                 .errors(errors)
                 .timestamp(LocalDateTime.now())

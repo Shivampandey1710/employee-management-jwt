@@ -14,6 +14,10 @@ import lombok.NoArgsConstructor;
 public class AuthResponse {
 
     private String token;
+    private String refreshToken;
+    @Builder.Default
+    private String tokenType = "Bearer";
+    private long expiresIn;
     private String username;
     private String role;
     private String message;
